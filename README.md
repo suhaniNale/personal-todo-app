@@ -1,152 +1,213 @@
 # Personal To-Do App
 
-A multi-user task manager. Each person registers an account, signs in, and can see and manage **only their own tasks**.
+A simple and secure task management application designed to help users organize daily activities, manage priorities, and track task progress from one place.
 
-Built for the GetFly Technologies internship assignment (December 2026).
+## 1. Project Overview
 
-## Key features
+The Personal To-Do App provides users with an organized workspace to manage their everyday tasks. Users can create an account, maintain a personal task list, set priorities and deadlines, and monitor their progress through a centralized dashboard.
 
-- **Accounts**: register, log in, log out. Passwords are hashed with bcrypt.
-- **Tasks**: create, view, edit, delete; mark complete or reopen.
-- **Task details**: title, description, priority (low / medium / high), due date and time.
-- **Overview**: counts for pending, completed, overdue and upcoming tasks. Click a count to filter by it.
-- **Search and filter**: search by title or description, filter by priority, sort by due date, priority or newest.
-- **Profile**: update name and email, change password.
-- **Privacy**: enforced in the backend on every task operation (see below).
+The application focuses on simplicity, usability, and data privacy. Each user has access only to their own tasks, ensuring that personal task information remains separate between accounts.
 
-## Technologies
+##  Key Features
 
-| Layer    | Stack                                              |
-| -------- | -------------------------------------------------- |
-| Frontend | React 18, React Router, Vite                       |
-| Backend  | Node.js, Express.js                                |
-| Database | MongoDB with Mongoose                              |
-| Auth     | JSON Web Tokens (JWT), bcryptjs                    |
-| Security | helmet, CORS allow-list, rate limiting on auth     |
+### User Account Management
+- User registration and login.
+- Secure password handling.
+- Profile management and password updates.
+- Protected access to personal information.
 
-## Project structure
+### Task Management
+- Create, view, update, and delete tasks.
+- Mark tasks as completed or reopen them.
+- Assign priorities: Low, Medium, and High.
+- Set due dates for better task planning.
 
-```
-todo-app/
-├── backend/
-│   ├── server.js              # entry point: loads env, connects DB, starts server
+### Search and Organization
+- Search tasks by relevant keywords.
+- Filter tasks according to their status and priority.
+- Sort tasks for easier organization.
+
+### Dashboard and Progress Tracking
+- View total task statistics.
+- Track pending and completed tasks.
+- Identify overdue tasks.
+- View upcoming tasks and deadlines.
+
+### Data Privacy
+- Separate task records for each user.
+- Server-side ownership checks.
+- Authenticated access to task operations.
+
+## 2. Technology Stack
+
+- Frontend: React.js, HTML, CSS, JavaScript
+- Backend: Node.js, Express.js
+- Database: MongoDB
+- Authentication: JSON Web Token (JWT)
+- Password Security: bcrypt
+- Development Tools: VS Code, Git, GitHub
+
+## 3. Application Workflow
+
+1. Users register or log in to access their accounts.
+2. After successful authentication, they are redirected to their dashboard.
+3. Users can create tasks by providing the required details.
+4. Tasks can be updated, deleted, or marked as completed.
+5. Search, filtering, and sorting options help organize task records.
+6. Dashboard statistics provide an overview of current task progress.
+
+## 4. Project Architecture
+
+The application is divided into two primary sections:
+
+**Frontend**
+- Handles the user interface and navigation.
+- Manages application pages and reusable components.
+- Communicates with the backend for data operations.
+- Displays task information and dashboard statistics.
+
+**Backend**
+- Handles user authentication and authorization.
+- Processes task-related requests.
+- Validates incoming data.
+- Manages database operations.
+- Enforces user-specific data access.
+
+## 5. Project Structure
+
+```text
+personal-todo-app/
+│
+├── frontend/
 │   └── src/
-│       ├── app.js             # Express app, middleware, route mounting
-│       ├── config/db.js       # MongoDB connection
-│       ├── models/            # User and Task schemas
-│       ├── middleware/        # auth (JWT check), error handling
-│       └── routes/            # auth, profile, tasks
-└── frontend/
-    └── src/
-        ├── api.js             # fetch wrapper, attaches the JWT
-        ├── AuthContext.jsx    # logged-in user state
-        ├── App.jsx            # routes + protected routes
-        ├── pages/             # AuthPage (login/register), Dashboard, Profile
-        └── components/        # Layout, TaskForm, TaskItem
+│       ├── components/
+│       ├── pages/
+│       ├── context/
+│       └── api.js
+│
+├── backend/
+│   └── src/
+│       ├── config/
+│       ├── middleware/
+│       ├── models/
+│       ├── routes/
+│       └── app.js
+│
+├── screenshots/
+│
+└── README.md
 ```
 
-## Setup
+## 6. Installation and Setup
 
 ### Prerequisites
 
-- Node.js 18 or newer
-- MongoDB running locally, or a MongoDB Atlas connection string
+- Node.js and npm
+- MongoDB
+- Git
 
-### 1. Backend
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/suhaniNale/personal-todo-app.git
+cd personal-todo-app
+```
+
+### Step 2: Configure the Backend
 
 ```bash
 cd backend
 npm install
-cp .env.example .env        # then edit .env
-npm run dev                 # or: npm start
 ```
 
-The API runs on `http://localhost:5000`. Check `http://localhost:5000/api/health`.
+Create a `.env` file using the following configuration:
 
-### 2. Frontend
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+CLIENT_URL=http://localhost:5173
+```
+
+Start the backend server:
+
+```bash
+npm run dev
+```
+
+### Step 3: Configure the Frontend
+
+Open another terminal:
 
 ```bash
 cd frontend
 npm install
-cp .env.example .env        # optional, defaults are fine for local use
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+### Step 4: Open the Application
 
-## Environment variables
+Open the local development URL displayed in your terminal.
 
-**backend/.env**
+Make sure the backend server and database connection are running before using the application.
 
-| Variable         | Description                                          | Example                                     |
-| ---------------- | ---------------------------------------------------- | ------------------------------------------- |
-| `PORT`           | Port for the API                                     | `5000`                                      |
-| `MONGODB_URI`    | MongoDB connection string                            | `mongodb://127.0.0.1:27017/personal_todo`   |
-| `JWT_SECRET`     | Long random string used to sign tokens               | *(generate your own)*                       |
-| `JWT_EXPIRES_IN` | Token lifetime                                       | `7d`                                        |
-| `CLIENT_ORIGIN`  | Frontend URL allowed by CORS                         | `http://localhost:5173`                     |
+## 7. Application Screenshots
 
-**frontend/.env**
+Add screenshots of the implemented application to the `screenshots` folder.
 
-| Variable       | Description          | Example                     |
-| -------------- | -------------------- | --------------------------- |
-| `VITE_API_URL` | Backend API base URL | `http://localhost:5000/api` |
+### Login Page
 
-Generate a secret with: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
+![Login Page](screenshots/todo_login.png)
 
-`.env` files are git-ignored. Only the `.env.example` templates are committed; no real secrets are in this repository.
+### Dashboard
 
-## How user accounts and private tasks work
-
-1. **Register / log in** returns a signed JWT. The frontend stores it and sends it as `Authorization: Bearer <token>`.
-2. The `auth` middleware verifies the token and loads the user into `req.user`. Every `/api/tasks` and `/api/profile` route is behind it, so unauthenticated requests get `401`.
-3. Every task document has a required `user` field. It is set on the server from `req.user`, **never from the request body**.
-4. Every task query includes the owner, for example `Task.findOne({ _id, user: req.user._id })`. This applies to list, stats, view, edit, complete/reopen and delete.
-5. If someone requests another user's task id, the query matches nothing and the API returns `404 Task not found`, the same response as for an id that doesn't exist. It does not reveal that the task exists.
-6. Request bodies are whitelisted (`title`, `description`, `priority`, `dueDate`), so a client cannot change `user` or other fields.
-
-There is no admin role, no sharing and no assigning of tasks.
-
-## API reference
-
-| Method | Endpoint                   | Description                                   | Auth |
-| ------ | -------------------------- | --------------------------------------------- | ---- |
-| POST   | `/api/auth/register`       | Create account, returns token and user        | No   |
-| POST   | `/api/auth/login`          | Log in, returns token and user                | No   |
-| POST   | `/api/auth/logout`         | Log out (client discards the token)           | Yes  |
-| GET    | `/api/auth/me`             | Current user                                  | Yes  |
-| GET    | `/api/profile`             | View profile                                  | Yes  |
-| PUT    | `/api/profile`             | Update name and email                         | Yes  |
-| PUT    | `/api/profile/password`    | Change password                               | Yes  |
-| GET    | `/api/tasks`               | List own tasks. Query: `status`, `priority`, `q`, `sort` | Yes |
-| GET    | `/api/tasks/stats`         | Counts: pending, completed, overdue, upcoming | Yes  |
-| POST   | `/api/tasks`               | Create a task                                 | Yes  |
-| GET    | `/api/tasks/:id`           | View one own task                             | Yes  |
-| PUT    | `/api/tasks/:id`           | Edit own task                                 | Yes  |
-| PATCH  | `/api/tasks/:id/complete`  | Body `{ "completed": true/false }`            | Yes  |
-| DELETE | `/api/tasks/:id`           | Delete own task                               | Yes  |
-
-**Task status definitions**: *pending* = not completed; *overdue* = pending and due date has passed; *upcoming* = pending and due date is in the future; *completed* = marked done.
-
-## Manually testing privacy
-
-1. Register two accounts, A and B (use two browsers or a private window).
-2. As A, create a task. Copy its id from the API response or browser network tab.
-3. As B, call `GET`, `PUT`, `PATCH` and `DELETE` on `/api/tasks/<A's task id>` with B's token. All return `404`.
-4. Confirm B's task list never contains A's tasks.
-
-## Screenshots
-
-Add your own screenshots to a `screenshots/` folder and link them here:
-
-```md
-![Login](screenshots/login.png)
 ![Dashboard](screenshots/dashboard.png)
-![New task](screenshots/new-task.png)
-![Profile](screenshots/profile.png)
-```
 
-## Notes
+### Task Management
 
-- The JWT is stored in `localStorage` for simplicity. For production, httpOnly cookies are the safer option.
-- Logout is client-side because tokens are stateless; a token blocklist would be needed for server-side revocation.
+![Profile Management](screenshots/profile.png)
+
+## 8. Testing and Validation
+
+The following application flows should be verified:
+
+- Registration and login with valid and invalid credentials.
+- Creating, updating, and deleting tasks.
+- Changing task completion status.
+- Searching, filtering, and sorting tasks.
+- Dashboard statistics and task counts.
+- Access restrictions between different user accounts.
+- Handling invalid requests and unexpected errors.
+
+## 9. Code0 Development Activities
+
+Code0 was used during the development process to assist with reviewing the implementation and identifying potential improvements.
+
+The following activities were performed:
+
+1. Backend implementation review.
+2. Task API validation review.
+3. Frontend component and code quality review.
+
+Suggestions were checked against the existing implementation before deciding whether to apply them.
+
+## 10. Future Enhancements
+
+- Task reminder notifications.
+- Recurring task scheduling.
+- Additional dashboard insights.
+- Task export functionality.
+
+## 11. Repository
+
+**GitHub:** https://github.com/suhaniNale/personal-todo-app
+
+## 12. Author
+
+**Suhani Nale**
+
+GitHub: [suhaniNale](https://github.com/suhaniNale)
+
+---
+
+*Developed as a full-stack application to provide a practical and organized solution for personal task management.*
